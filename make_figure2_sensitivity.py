@@ -26,8 +26,6 @@ axA.axhline(0, color="#333", lw=0.8)
 axA.legend(fontsize=6.8, frameon=False, loc="upper right")
 axA.spines[['top','right']].set_visible(False)
 axA.set_title("A", loc="left", fontweight="bold", x=-0.16)
-axA.text(0.02, 0.03, "rank order preserved;\nmagnitude shifts up to ~270-fold",
-         transform=axA.transAxes, fontsize=6.8, color="#666", style="italic")
 
 # ---------------- Panel B: DDI signature robustness across fm/configs ----------------
 configs = [("flat","pericentral"), ("flat","flat"), ("pericentral","pericentral")]
@@ -52,8 +50,6 @@ axB.set_xticks(range(3)); axB.set_xticklabels([f"fm={f}" for f in fms])
 axB.set_yticks(range(3)); axB.set_yticklabels([f"{tr}\n{cy}" for tr,cy in configs], fontsize=7.5)
 axB.set_title("B", loc="left", fontweight="bold", x=-0.30)
 axB.set_xlabel("metabolic fraction")
-axB.text(0.5, -0.28, f"DDI-locus signature (ketoconazole reshapes\nspatial contrast more than rifampicin):\nholds in {n_hold}/9 tested configurations",
-         transform=axB.transAxes, fontsize=6.8, color="#666", ha="center", style="italic")
 print(f"DDI signature holds in {n_hold}/9 configurations")
 
 # ---------------- Panel C: spatial-averaging / detectability ----------------
@@ -76,6 +72,5 @@ axC.spines[['top','right']].set_visible(False)
 axC.set_title("C", loc="left", fontweight="bold", x=-0.20)
 axC.set_aspect("equal")
 
-fig.suptitle("Figure 2. Robustness checks", fontsize=11, y=1.03)
 fig.savefig(__file__.replace("make_figure2_sensitivity.py", "figure2_sensitivity.png"), dpi=300, bbox_inches="tight")
 print("saved")

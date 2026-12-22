@@ -46,8 +46,6 @@ axA.annotate("", xy=(last_x+box_w+0.45, 0.2), xytext=(last_x+box_w, 0.2),
              arrowprops=dict(arrowstyle="-|>", color="#7a4fa8", lw=1.3))
 axA.text(0.3, 3.55, "PV", fontsize=10, fontweight="bold", color="#4c7a52")
 axA.text(last_x+box_w-0.3, 3.55, "CV", fontsize=10, fontweight="bold", color="#a8503f")
-axA.text(x0+box_w/2, 3.0, "transporter\nuptake/efflux", fontsize=6.8, ha="center", color="#5a3a28")
-axA.text(x0+box_w/2, -0.28, "CYP\nmetabolism (sink)", fontsize=6.8, ha="center", color="#5a3c8a")
 axA.set_xlim(0, last_x+box_w+1.0)
 
 # ---------------- Panel B: baseline 3x3 grid, parent CV:PV ----------------
@@ -124,11 +122,6 @@ plot_ddi_panel(axD, dig_doses, ch_dig_pct, cm_dig_pct,
                 "Uptake inhibitor (rifampicin)", "D", "Rifampicin, [I]/Ki", KI)
 plot_ddi_panel(axE, inh_doses, ch_inh_pct, cm_inh_pct,
                 "CYP3A inhibitor (ketoconazole)", "E", "Ketoconazole, [I]/Ki", KI_CYP)
-
-fig.text(0.5, 0.005,
-    "D, E share the same y-axis scale. Victim drug: transporter = flat, CYP = pericentral, fm = 0.5. "
-    "Signature (E reshapes spatial contrast more than D) held in 8/9 tested fm x zonation configurations (Figure 2B).",
-    ha="center", fontsize=7.5, color="#555", style="italic")
 
 fig.savefig(__file__.replace("make_figure1.py", "figure1.png"), dpi=300, bbox_inches="tight")
 print("saved")
