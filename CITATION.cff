@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "Transporter-CYP hepatic zonation simulator"
 abstract: "Minimal 15-compartment hepatic lobule model of independent transporter and CYP zonation, with plasma-exposure, uncertainty and robustness analyses (revision 1)."
 type: software
-version: "1.0-revision1"
+version: "1.0-revision2"
 license: MIT
 repository-code: "https://github.com/hwe001/transporter-cyp-zonation-simulator"
 authors:
