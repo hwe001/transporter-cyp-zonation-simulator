@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Transporter-CYP hepatic zonation simulator"
+abstract: "Minimal 15-compartment hepatic lobule model of independent transporter and CYP zonation, with plasma-exposure, uncertainty and robustness analyses (revision 1)."
+type: software
+version: "1.0-revision1"
+license: MIT
+repository-code: "https://github.com/hwe001/transporter-cyp-zonation-simulator"
+authors:
+  - family-names: Ho
+    given-names: Harvey
+    orcid: "https://orcid.org/0000-0002-4160-0737"
+    affiliation: "Rātā BioSim Lab, Auckland, New Zealand"
