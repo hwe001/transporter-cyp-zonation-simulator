@@ -37,8 +37,8 @@ for i,(tr,cy) in enumerate(configs):
     for j,fm in enumerate(fms):
         base = simulate(tr, cy, fm=fm)
         base_cvpv = cv_pv(base["Ch"])
-        rt = simulate(tr, cy, fm=fm, digoxin_uM=2.4)
-        rc = simulate(tr, cy, fm=fm, cyp_inh_uM=4.0)
+        rt = simulate(tr, cy, fm=fm, ri_up=8.0)
+        rc = simulate(tr, cy, fm=fm, ri_cyp=8.0)
         dt_shape = abs(100*cv_pv(rt["Ch"])/base_cvpv - 100)
         dc_shape = abs(100*cv_pv(rc["Ch"])/base_cvpv - 100)
         grid[i,j] = 1.0 if dc_shape > dt_shape else 0.0
@@ -52,7 +52,7 @@ axB.set_xticks(range(3)); axB.set_xticklabels([f"fm={f}" for f in fms])
 axB.set_yticks(range(3)); axB.set_yticklabels([f"{tr}\n{cy}" for tr,cy in configs], fontsize=7.5)
 axB.set_title("B", loc="left", fontweight="bold", x=-0.30)
 axB.set_xlabel("metabolic fraction")
-axB.text(0.5, -0.28, f"DDI-locus signature (CYP-inhib. reshapes\nspatial contrast more than transporter-inhib.):\nholds in {n_hold}/9 tested configurations",
+axB.text(0.5, -0.28, f"DDI-locus signature (ketoconazole reshapes\nspatial contrast more than rifampicin):\nholds in {n_hold}/9 tested configurations",
          transform=axB.transAxes, fontsize=6.8, color="#666", ha="center", style="italic")
 print(f"DDI signature holds in {n_hold}/9 configurations")
 

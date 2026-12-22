@@ -1,0 +1,26 @@
+Global uncertainty analysis: 1000 Latin-hypercube draws (seed 1), 1000 solved, 0 solver failures.
+Ranges (log-uniform unless noted): VMAX0 3-30; KM 2.5-25; F 2-30; KEF 0.1-8; KM_CYP 1-50; KEFM 0.1-8; fm 0.1-0.9; dose 1-30; KBILE 0.02-2; KEL_M 0.01-0.5; VP 10-60; ri_up 3-30; ri_cyp 3-30
+
+C1: holds in 994/1000 draws (99.4%, 95% CI 98.7-99.7%)  [parent CV:PV ordered by transporter zonation (all 3 CYP shapes)]
+C2: holds in 944/1000 draws (94.4%, 95% CI 92.8-95.7%)  [metabolite CV:PV ordered by CYP zonation (all 3 transporter shapes)]
+C3: holds in 904/1000 draws (90.4%, 95% CI 88.4-92.1%)  [flat transporter + pericentral CYP: parent CV:PV<1 and metabolite CV:PV>1]
+C4: holds in 857/1000 draws (85.7%, 95% CI 83.4-87.7%)  [ketoconazole shifts parent CV:PV more than rifampicin]
+C5: holds in 1000/1000 draws (100.0%, 95% CI 99.6-100.0%)  [ketoconazole lowers plasma metabolite AUC more than rifampicin]
+Time for parent CV:PV to settle within 2% of its final value (flat/pericentral): median 3.0 min, 5-95th percentile 0.5-33.5 min, max 151 min
+Time for metabolite CV:PV to settle within 2% of its final value (flat/pericentral): median 4.8 min, 5-95th percentile 1.0-28.0 min, max 131 min
+
+PRCC (rank partial correlation) of inputs with outputs; |PRCC|>0.3 marked *
+   input    log ch_cvpv    log cm_cvpv  log auc_p_rif  log auc_m_rif  log auc_m_ket
+   VMAX0         -0.21          -0.03          -0.66*         +0.75*         -0.03 
+      KM         +0.12          +0.02          +0.77*         -0.59*         +0.07 
+       F         +0.47*         +0.44*         +0.74*         -0.70*         +0.19 
+     KEF         -0.45*         -0.65*         +0.23          -0.90*         +0.88*
+  KM_CYP         -0.47*         -0.63*         +0.01          -0.52*         -0.16 
+    KEFM         +0.03          +0.03          +0.00          -0.03          -0.02 
+      fm         -0.90*         -0.87*         -0.33*         -0.60*         +0.83*
+    dose         +0.57*         +0.60*         -0.41*         +0.01          +0.17 
+   KBILE         -0.03          -0.03          -0.23          +0.83*         -0.90*
+   KEL_M         +0.03          +0.03          -0.03          +0.02          +0.04 
+      VP         -0.03          -0.02          -0.01          +0.04          -0.01 
+   ri_up         +0.03          +0.02          +0.91*         +0.18          +0.02 
+  ri_cyp         +0.01          +0.02          +0.03          -0.04          -0.84*

@@ -1,0 +1,61 @@
+Robustness checks for the transporter-CYP zonation model (N=15, explicit Euler, dt=0.0025 min, t=15 min)
+Rank claims: P = parent CV:PV ordered pericentral>flat>periportal by transporter zonation (all 3 CYP shapes);
+             M = metabolite CV:PV ordered the same way by CYP zonation (all 3 transporter shapes).
+
+(1) Metabolite export zonated (kefm shape), rank order of metabolite CV:PV across CYP zonation, transporter = flat
+    export     uniform: Cm CV:PV =     9.26,    0.897,   0.0926   ordered: holds   fold vs uniform: 1, 1, 1
+    export pericentral: Cm CV:PV =     0.56,   0.0547,  0.00565   ordered: holds   fold vs uniform: 0.0605, 0.061, 0.061
+    export  periportal: Cm CV:PV =      151,     14.7,     1.53   ordered: holds   fold vs uniform: 16.3, 16.3, 16.5
+    periportal-export / pericentral-export ratio per CYP shape: 269x, 268x, 271x
+
+(2) One-at-a-time sweeps (rank claims P and M)
+         fm = 0.1    P holds  M holds
+         fm = 0.3    P holds  M holds
+         fm = 0.5    P holds  M holds
+         fm = 0.7    P holds  M holds
+         fm = 0.9    P holds  M holds
+     km_cyp = 1      P holds  M holds
+     km_cyp = 2.5    P holds  M holds
+     km_cyp = 5      P holds  M holds
+     km_cyp = 15     P holds  M holds
+     km_cyp = 50     P holds  M holds
+        kef = 0.1    P holds  M holds
+        kef = 0.4    P holds  M holds
+        kef = 0.8    P holds  M holds
+        kef = 3      P holds  M holds
+        kef = 8      P holds  M holds
+         F_ = 2      P holds  M holds
+         F_ = 5      P holds  M holds
+         F_ = 8      P holds  M holds
+         F_ = 15     P holds  M holds
+         F_ = 30     P holds  M holds
+
+(3) DDI-locus signature across fm and zonation configurations ([I]/Ki = 8 for both perpetrators)
+    transporter        flat / CYP pericentral:  fm=0.2: holds   fm=0.5: holds   fm=0.8: holds
+    transporter        flat / CYP        flat:  fm=0.2: holds   fm=0.5: holds   fm=0.8: holds
+    transporter pericentral / CYP pericentral:  fm=0.2: FAILS   fm=0.5: holds   fm=0.8: holds
+    signature holds in 8/9 configurations
+
+(4) Coarse-graining to a 3-zone readout
+    P holds, M holds; coarse/full CV:PV ratio range (parent): 0.57-1.78; all |log10 CV:PV| compressed toward 0: True
+
+(5) Decoupling CYP capacity from kef (bypasses the fm parameterization)
+    CYP capacity fixed (sized at kef=0.8), kef = 0.1 :  P holds  M holds
+    CYP capacity fixed (sized at kef=0.8), kef = 0.4 :  P holds  M holds
+    CYP capacity fixed (sized at kef=0.8), kef = 0.8 :  P holds  M holds
+    CYP capacity fixed (sized at kef=0.8), kef = 3   :  P holds  M holds
+    CYP capacity fixed (sized at kef=0.8), kef = 8   :  P holds  M holds
+    kef fixed (0.8), CYP capacity x0.2 :               P holds  M holds
+    kef fixed (0.8), CYP capacity x0.5 :               P holds  M holds
+    kef fixed (0.8), CYP capacity x1   :               P holds  M holds
+    kef fixed (0.8), CYP capacity x2   :               P holds  M holds
+    kef fixed (0.8), CYP capacity x5   :               P holds  M holds
+
+(6) CV:PV boundary width
+    n_edge = 1:  P holds  M holds
+    n_edge = 3:  P holds  M holds
+    n_edge = 5:  P holds  M holds
+
+(7) Compartment count (README: earlier drafts used N = 24)
+    N = 15:  P holds  M holds
+    N = 24:  P holds  M holds

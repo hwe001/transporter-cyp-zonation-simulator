@@ -3,7 +3,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
-from model import simulate, cv_pv_ratio, N, xs
+from model import simulate, cv_pv_ratio, N, xs, KI, KI_CYP
 
 plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
 
@@ -103,7 +103,7 @@ cm_inh_pct = [100*c/cm_inh[0] for c in cm_inh]
 y_all = ch_dig_pct + cm_dig_pct + ch_inh_pct + cm_inh_pct
 ylim = (0, max(y_all)*1.15)
 
-def plot_ddi_panel(ax, doses, ch_pct, cm_pct, title, panel_letter, xlabel):
+def plot_ddi_panel(ax, doses, ch_pct, cm_pct, title, panel_letter, xlabel, ki):
     ax.plot(range(len(doses)), ch_pct, "o-", color="#2a78d6", label="Parent (Ch) CV:PV", ms=6, mfc="white", mew=1.6)
     ax.plot(range(len(doses)), cm_pct, "s--", color="#7a4fa8", label="Metabolite (Cm) CV:PV", ms=6, mfc="white", mew=1.6)
     ax.annotate(f"{ch_pct[-1]:.0f}%", (len(doses)-1, ch_pct[-1]), textcoords="offset points",
@@ -111,7 +111,7 @@ def plot_ddi_panel(ax, doses, ch_pct, cm_pct, title, panel_letter, xlabel):
     ax.annotate(f"{cm_pct[-1]:.0f}%", (len(doses)-1, cm_pct[-1]), textcoords="offset points",
                 xytext=(6, -12), fontsize=7, color="#7a4fa8")
     ax.set_xticks(range(len(doses)))
-    ax.set_xticklabels([f"{d:g}" for d in doses], fontsize=7.5)
+    ax.set_xticklabels([f"{d / ki:.3g}" for d in doses], fontsize=7.5)
     ax.set_xlabel(xlabel)
     ax.set_ylabel("% of no-perpetrator\nbaseline CV:PV")
     ax.set_ylim(ylim)
@@ -121,9 +121,9 @@ def plot_ddi_panel(ax, doses, ch_pct, cm_pct, title, panel_letter, xlabel):
     ax.set_title(panel_letter, loc="left", fontweight="bold", x=-0.22)
 
 plot_ddi_panel(axD, dig_doses, ch_dig_pct, cm_dig_pct,
-                "Transporter inhibitor (digoxin-like)", "D", "Digoxin (µM)")
+                "Uptake inhibitor (rifampicin)", "D", "Rifampicin, [I]/Ki", KI)
 plot_ddi_panel(axE, inh_doses, ch_inh_pct, cm_inh_pct,
-                "CYP inhibitor (ketoconazole-like)", "E", "CYP inhibitor (µM)")
+                "CYP3A inhibitor (ketoconazole)", "E", "Ketoconazole, [I]/Ki", KI_CYP)
 
 fig.text(0.5, 0.005,
     "D, E share the same y-axis scale. Victim drug: transporter = flat, CYP = pericentral, fm = 0.5. "

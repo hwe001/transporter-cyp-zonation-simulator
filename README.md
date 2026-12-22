@@ -31,13 +31,13 @@ enzyme, without invasive regional sampling?
   a metabolite compartment. Transporter and CYP capacity are each drawn
   independently from one of three zonation shapes (pericentral, non-zonated/
   flat, periportal), giving nine combinations. Two independent competitive-
-  inhibition perpetrators (a transporter inhibitor and a CYP inhibitor) can
-  be simulated. Pure dependency-free Python plus the standard library; run
+  inhibition perpetrators (rifampicin as an Oatp/OATP uptake inhibitor and
+  ketoconazole as a CYP3A inhibitor, each given as [I]/Ki) can be simulated. Pure dependency-free Python plus the standard library; run
   directly with `python3 model.py` to print the baseline transporter×CYP
   zonation grid.
 - **`make_figure1.py`** — generates the manuscript's Figure 1 (schematic,
   parent/metabolite CV:PV grids across all nine zonation combinations, and
-  the transporter-inhibitor-vs-CYP-inhibitor DDI discrimination panels).
+  the rifampicin-vs-ketoconazole DDI discrimination panels).
   Requires `numpy` and `matplotlib`. Run with `python3 make_figure1.py`;
   output is `figure1.png` (included in this repo).
 - **`sensitivity_suite.py`** — the six robustness/sensitivity checks
@@ -46,13 +46,33 @@ enzyme, without invasive regional sampling?
   robustness across fm/Km,cyp/kef/flow sweeps, (3) DDI-signature robustness
   across fm × zonation configurations, (4) coarse-graining to a 3-zone
   experimental readout, (5) decoupling CYP capacity from kef (bypassing the
-  fm parameterization), (6) CV:PV boundary-width (n_edge) sensitivity. Run
-  directly with `python3 sensitivity_suite.py`. Requires `numpy`.
+  fm parameterization), (6) CV:PV boundary-width (n_edge) sensitivity, plus
+  a compartment-count check (N = 15 and 24). Run directly with
+  `python3 sensitivity_suite.py` (about 1.5 min); it writes
+  `results/robustness_checks.txt`. Requires `numpy`.
 - **`make_figure2_sensitivity.py`** — generates the manuscript's Figure 2
   from `sensitivity_suite.py`. Requires `numpy` and `matplotlib`. Run with
   `python3 make_figure2_sensitivity.py`; output is `figure2_sensitivity.png`
   (included in this repo).
-- **`requirements.txt`** — `numpy`/`matplotlib` versions used to generate
+- **Revision analyses** (added in response to peer review; require `scipy`
+  and, for the figures, `pandas`):
+  - **`extended_model.py`** — the same model with an optional plasma pool
+    (plasma AUC and Cmax of parent and metabolite), optional biliary
+    secretion, and inhibitors given as [I]/Ki; integrated with a stiff solver
+    (LSODA). The default call reproduces the submitted numbers.
+  - **`analysis_systemic.py`** — plasma and intrahepatic exposure ratios for
+    rifampicin and ketoconazole across all nine zonation combinations
+    (`results/systemic_endpoints.csv`).
+  - **`analysis_uncertainty.py`** — 1,000-draw joint Latin hypercube analysis
+    of 13 parameters, claim-by-claim pass rates, time to steady state and
+    rank partial correlations (`results/uncertainty_samples.csv`,
+    `results/uncertainty_summary.txt`).
+  - **`analysis_drug_pairs.py`** — consistency check against reported
+    atorvastatin and simvastatin acid interactions (no fitting;
+    `results/drug_pairs_summary.txt`). The observed ratios are listed in the
+    script together with their verification status.
+  - **`make_figure3_revision.py`** — Figure 3 of the revised manuscript.
+- **`requirements.txt`** — `numpy`/`scipy`/`pandas`/`matplotlib` versions used to generate
   the manuscript's figures (only needed for the sensitivity suite and
   figure scripts; `model.py` itself has no dependencies).
 

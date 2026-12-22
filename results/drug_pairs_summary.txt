@@ -1,0 +1,44 @@
+Drug-pair consistency check (no fitting; illustrative model parameters; fm_eff from the literature where found)
+
+atorvastatin-like (fm_eff 0.68) + rifampicin
+    fm_eff source: CYP3A4 contribution ratio 0.68 from a literature table (secondary, unverified)
+    observed: 6.8x  [6.8-fold AUC of atorvastatin acid, single 600 mg IV rifampicin dose (Lau 2007, Clin Pharmacol Ther 81:194; abstract seen via a database record, not the journal)]
+    configurations solved: 9/9
+    [I]/Ki =    1: model AUC ratio median   1.46  (range over zonation configs 1.42-1.55)
+    [I]/Ki =    3: model AUC ratio median   2.36  (range over zonation configs 2.24-2.58)
+    [I]/Ki =   10: model AUC ratio median   5.45  (range over zonation configs 5.09-6.00)
+    [I]/Ki =   30: model AUC ratio median  14.26  (range over zonation configs 13.20-15.61)
+    [I]/Ki =  100: model AUC ratio median  45.04  (range over zonation configs 41.56-49.13)
+    [I]/Ki = 1000: model AUC ratio median 440.78  (range over zonation configs 406.15-479.60)
+    no ceiling (no passive uptake or extrahepatic clearance in the model). Median model ratio equals the observed 6.8x at [I]/Ki of about 13.
+
+atorvastatin-like (fm_eff 0.68) + CYP3A inhibitor
+    fm_eff source: as above
+    observed: 3x  [about 3-fold AUC of atorvastatin acid with itraconazole (Kantola 1998); +150% (2.5-fold) in Mazzu 2000; itraconazole, not ketoconazole; abstracts only]
+    configurations solved: 9/9
+    [I]/Ki =    1: model AUC ratio median   1.13  (range over zonation configs 1.08-1.21)
+    [I]/Ki =    3: model AUC ratio median   1.28  (range over zonation configs 1.16-1.49)
+    [I]/Ki =   10: model AUC ratio median   1.47  (range over zonation configs 1.27-1.92)
+    [I]/Ki =   30: model AUC ratio median   1.59  (range over zonation configs 1.33-2.24)
+    [I]/Ki =  100: model AUC ratio median   1.65  (range over zonation configs 1.37-2.41)
+    [I]/Ki = 1000: model AUC ratio median   1.67  (range over zonation configs 1.38-2.50)
+    near-complete-inhibition ceiling: median 1.67x (range 1.38-2.50); observed 3x is 1.2x above the highest configuration: the model UNDER-predicts this interaction.
+
+simvastatin-acid-like (fm_eff 0.9) + CYP3A inhibitor
+    fm_eff source: fm,CYP3A4 about 0.9 from a 2026 PBPK paper cited in the handoff note (unverified, paywalled)
+    observed: 19x  [19-fold AUC of simvastatin acid with itraconazole (Neuvonen 1998); itraconazole, not ketoconazole; abstract only]
+    configurations solved: 9/9
+    [I]/Ki =    1: model AUC ratio median   1.24  (range over zonation configs 1.16-1.33)
+    [I]/Ki =    3: model AUC ratio median   1.62  (range over zonation configs 1.41-1.88)
+    [I]/Ki =   10: model AUC ratio median   2.47  (range over zonation configs 1.92-3.21)
+    [I]/Ki =   30: model AUC ratio median   3.40  (range over zonation configs 2.52-5.02)
+    [I]/Ki =  100: model AUC ratio median   4.15  (range over zonation configs 3.00-6.66)
+    [I]/Ki = 1000: model AUC ratio median   4.59  (range over zonation configs 3.28-7.73)
+    near-complete-inhibition ceiling: median 4.59x (range 3.28-7.73); observed 19x is 2.5x above the highest configuration: the model UNDER-predicts this interaction.
+
+Notes
+  * The CYP-inhibitor ceiling is below 1/(1-fm_eff) (3.1 for fm_eff 0.68; 10 for 0.9). Checked: this is not saturation (at low dose the
+    ceiling is still 1.4-1.8x). Likely cause (inferred, not tested): blocking metabolism raises hepatocyte drug, which increases biliary
+    loss and efflux back to blood, so total clearance falls less than the classic well-stirred bound predicts.
+  * Rifampicin and simvastatin acid are not paired: the clinical effect there is induction after repeated dosing (not modelled).
+  * Observed ratios were read from abstracts or database records, not from the full papers.
